@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es-MX"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keramin &amp; Hector · Nuestra boda</title>
+<meta property="og:title" content="Keramin &amp; Hector · Nuestra boda">
+<meta property="og:description" content="Viernes 22 de enero de 2027 · Ciudad Constitución, B.C.S.">
+<meta property="og:image" content="portada.jpg">
+<style>
+@font-face{font-family:KH;src:url(script.ttf)}
+*{box-sizing:border-box}
+:root{--paper:#fff9f1;--rust:#9f351e;--ink:#442219}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.48 Georgia,serif}
+body.locked{overflow:hidden}
+button,a,select{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:0;padding:0}
+img{display:block;width:100%}
+#cover{position:fixed;inset:0;z-index:5;background:radial-gradient(ellipse at top,#fffdf9,#efe1d0);display:grid;place-items:center;overflow:auto;transition:opacity .85s,visibility .85s}
+#cover.away{opacity:0;visibility:hidden}
+#letter{width:min(91vw,51svh,480px);container-type:inline-size;text-align:center;transition:transform .85s}
+.away #letter{transform:translateY(-12%) scale(1.09)}
+.script{font:normal 1em/1.15 KH,Georgia}
+#letter .script{font-size:12cqw}
+small,.label{display:block;font:12px/1.6 Arial,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--rust)}
+#letter small{font:3.4cqw Georgia;letter-spacing:.13em;margin:2cqw 0 6cqw}
+.paper{position:relative;box-shadow:0 12px 30px #61271128;display:block}
+#guest{position:absolute;inset:7% 7% 51%;display:grid;align-content:center;overflow-wrap:anywhere;font:14cqw/1.15 KH}
+#letter i{display:block;margin-top:6cqw;font-size:4.9cqw}
+main{max-width:720px;margin:auto;container-type:inline-size}
+.hero{position:relative;text-align:center}
+.hero header{position:absolute;top:5%;width:100%;z-index:1}
+h1,h2,h3,p,blockquote,figure{margin:0;font-weight:400}
+h1{font-size:10.3cqw;letter-spacing:-.055em;line-height:1.15;color:#582012}
+.hero time{font:italic 4.2cqw Georgia;display:flex;gap:3cqw;align-items:center;justify-content:center;margin-top:2cqw}
+.hero time:before,.hero time:after,.line{content:"";display:block;width:12%;height:1px;background:var(--rust)}
+.hero img{mask-image:linear-gradient(black 75%,transparent)}
+.fade{mask-image:linear-gradient(transparent,black 16%,black 73%,transparent)}
+.copy{padding:6% 7%;position:relative}
+.center{text-align:center}
+.over{margin-top:-12%}
+blockquote{font-size:clamp(24px,6.5cqw,39px);line-height:1.18;letter-spacing:-.025em;text-wrap:balance}
+cite{display:block;color:var(--rust);margin-top:12px}
+.line{margin:24px auto}
+.names{font-size:clamp(20px,5.3cqw,32px);line-height:1.35}
+.names em{display:block;color:var(--rust);font:34px KH}
+.portrait{aspect-ratio:1.03;object-fit:cover;object-position:50% 24%}
+.parents p{font-size:clamp(18px,5.1cqw,28px);margin-top:10px}
+#clock{display:flex;justify-content:space-evenly;padding:14px 0;font-size:clamp(29px,8cqw,44px);font-variant-numeric:tabular-nums}
+#clock small{font-size:10px}
+.date{font-size:clamp(21px,5.6cqw,33px);font-style:italic}
+.place{padding:22px 0;display:grid;grid-template-columns:1fr auto;gap:12px}
+.place+.place{border-top:1px solid #ae5f4555}
+h3{font-size:clamp(19px,5.4cqw,30px);font-style:italic;line-height:1.2}
+.place p{margin:12px 0 6px;line-height:1.25}
+address,.fine{font:14px/1.55 Arial,sans-serif;color:#624a40}
+.place aside{text-align:right;white-space:nowrap}
+.action{display:inline-block;background:var(--rust);color:white;border-radius:5px;padding:11px 17px;text-decoration:none;font-size:17px}
+.place .action{display:block;margin-top:10px;padding:9px 11px;font-size:16px}
+svg{width:28px;height:28px;vertical-align:middle;stroke:var(--rust);stroke-width:1.25;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.story h2{font-size:clamp(34px,9cqw,60px);line-height:1.02;letter-spacing:-.04em;margin:8px 0 18px}
+.story p{margin-top:16px}
+.story em,h2 i{color:var(--rust)}
+h2{font-size:clamp(30px,7.7cqw,48px);line-height:1.2}
+.kh{float:right;font:1em KH;color:var(--rust)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:5% 0;mask-image:linear-gradient(transparent,black 12%,black 88%,transparent)}
+.row{display:grid;grid-template-columns:4.9em 32px 1fr;align-items:center;gap:3%;padding:16px 0;font-size:clamp(16px,4.4cqw,23px)}
+.row span{position:relative}
+.row+.row span:before{content:"";position:absolute;bottom:108%;height:24px;left:14px;border-left:1px solid #b76750}
+.details{display:flex;gap:16px;align-items:center;padding:16px 0}
+.details svg{flex:none}
+.black{background:#141212;width:26px;height:26px;border-radius:50%}
+.ticket{border:1px solid #ae6549;outline:1px solid #ae6549;outline-offset:-6px;padding:30px 10px;margin-bottom:24px}
+.ticket .script{font-size:clamp(34px,10cqw,65px);overflow-wrap:anywhere}
+select{padding:8px 14px;background:transparent;border:1px solid #c59a81;border-radius:4px;margin:12px}
+#wa{margin:15px auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:18px 0}
+.grid button:first-child{grid-column:span 2;grid-row:span 2}
+.grid img{height:100%;object-fit:cover;aspect-ratio:2/3}
+.grid button:last-child{grid-column:1/-1}.grid button:last-child img{aspect-ratio:1.85;object-position:50% 29%}
+dialog{padding:0;border:0;background:#17100d;color:white;width:100vw;max-width:none;height:100dvh;max-height:none}
+dialog::backdrop{background:#17100d}
+dialog img{height:88dvh;object-fit:contain}
+dialog footer{display:flex;align-items:center;justify-content:center;gap:20px}
+dialog button{padding:12px;font-size:24px}
+#close{position:absolute;right:12px;top:12px;background:#241812b0;border-radius:50%;width:50px;line-height:26px}
+#side{display:none}
+@media(min-width:980px){#side{display:block;position:fixed;inset:0 auto 0 0;width:48%;height:100vh;object-fit:cover;object-position:center 35%;transition:opacity .4s}main{margin-left:48%;width:52%;max-width:none;padding:0 max(0px,26vw - 340px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@font-face{font-family:Cormorant;src:url(c1.ttf);font-weight:300 700}
+@font-face{font-family:Cormorant;src:url(c0.ttf);font-weight:300 700;font-style:italic}
+@font-face{font-family:Spectral;src:url(s0.ttf)}
+body{font:500 19px/1.38 Cormorant,serif;color:#402015}
+#cover{background:#f3e7d9}
+#letter{width:min(100vw,50svh);position:relative}
+#letter .script,#letter small,#letter i{position:absolute;z-index:2;left:0;width:100%;margin:0}
+#letter .script{top:6%;font:italic 500 11.6cqw/1 Cormorant;letter-spacing:-.044em}
+#letter small,#letter i{display:flex;align-items:center;justify-content:center;gap:3cqw}
+#letter small{top:14%;font:550 5.1cqw Cormorant;text-transform:none;letter-spacing:.04em;color:inherit}
+#letter i{bottom:3%;font:italic 550 5.8cqw Cormorant}
+#letter small:before,#letter small:after,#letter i:before,#letter i:after{content:'';background:var(--rust);width:9%;height:1px}
+#guest{inset:26% 10% 52%;white-space:pre-line;line-height:1.08}
+h1{font:500 11.5cqw/1 Cormorant;letter-spacing:-.05em}
+.hero header{top:3.6%}
+.hero time{font:italic 550 4.9cqw Cormorant;margin-top:1cqw}
+.hero img{mask-image:linear-gradient(black 68%,transparent 98%)}
+small,.label{font:600 13px/1.45 Cormorant;letter-spacing:.16em}
+blockquote{font:500 clamp(28px,7.2cqw,46px)/1.07 Cormorant;letter-spacing:-.025em}
+cite,.date{font-weight:600}
+.names,.parents p{font-size:clamp(21px,5.9cqw,35px);line-height:1.26}
+.names{margin-top:-19%}
+.parents{margin-top:-16%}
+h3{font-weight:600;font-size:clamp(21px,5.7cqw,32px)}
+.place p{font-weight:600;font-size:clamp(18px,4.9cqw,26px)}
+address,.fine{font:14px/1.45 Spectral}
+.action{font-weight:600;font-size:19px}
+.story p{font:clamp(16px,4.2cqw,20px)/1.56 Spectral}
+.story h2{font:550 clamp(39px,10.8cqw,69px)/.95 Cormorant;letter-spacing:-.045em;text-wrap:balance}
+.story em{font:italic 600 1.25em Cormorant}
+.story h3{font:italic 550 6.4cqw Cormorant}
+h2{font-weight:550;font-size:clamp(34px,9cqw,58px)}
+.row{font-weight:550;font-size:clamp(17px,4.8cqw,27px)}
+.ticket{background:radial-gradient(ellipse,#fffaf1,#f8eada);padding:9% 4%;border-radius:22px;outline-offset:-5px}
+.ticket .script{font-size:clamp(38px,11cqw,69px);padding:8px 0}
+.ticket .script:after{display:block;content:'';width:20%;height:1px;background:var(--rust);margin:16px auto}
+.ticket h2{font-size:clamp(46px,12cqw,77px)}
+.details p{font:italic 500 19px/1.2 Cormorant;margin-top:4px}
+.details>div{padding-left:15px;border-left:1px solid #a33215}
+.black{border-radius:3px;flex:none}
+#wa{width:100%;padding:14px;border-radius:12px}
+</style></head>
+<body class="locked">
+<div id="cover"><button id="letter"><span class="script">Keramin &amp; Hector</span><small>22 de enero de 2027</small><span class="paper"><img src="sobre.webp" alt="Sello KH"><span id="guest"></span></span><i>Toca el sello para abrir</i></button></div>
+<img id="side" src="5.webp" alt="">
+<main inert>
+<div class="hero"><header><h1>Keramin &amp; Hector</h1><time>22 de enero de 2027</time></header><img src="7.webp" alt="Keramin y Hector a punto de besarse"></div>
+<section class="copy center over names">Emma Keramin Leal Casoles<em>&amp;</em>Hector Oswaldo Garcia Olvera</section>
+<img src="3.webp" class="fade" alt="Sus manos entrelazadas y el anillo">
+<section class="copy center"><blockquote>«Mejor son dos que uno solo… Y una cuerda triple no se rompe fácilmente».</blockquote><cite>Eclesiastés 4:9, 12</cite><div class="line"></div>Con la bendición de Jehová, nos alegra invitarte a celebrar nuestro matrimonio.</section>
+<img src="4.webp" class="fade portrait" alt="Retrato de los novios">
+<section class="copy over center parents"><small>Padres de la novia</small><p>Sergio Leal Hernandez<br>Erika Casoles Callejas</p><div class="line"></div><small>Padres del novio</small><p>Julio Cesar Garcia Alvarez<br>Rosa Isela Olvera Vazquez</p></section>
+<img src="6.webp" class="fade portrait" alt="Keramin abraza a Hector">
+<section class="copy center over"><p class="date">Viernes 22 de enero de 2027</p><div id="clock"></div></section>
+<section class="copy" style="padding-top:0">
+<div class="place"><div><h3><span data-icon="0"></span> Ceremonia religiosa</h3><p>Salón del Reino de los Testigos de Jehová</p><address>Francisco I. Madero entre Miguel Alemán y Manuel Ávila Camacho</address></div><aside>3:00 p. m.<a class="action" href="https://maps.app.goo.gl/XUKVs9wCMoySGkEz8?g_st=aw" target="_blank" rel="noopener">Ver mapa</a></aside></div>
+<div class="place"><div><h3><span data-icon="1"></span> Recepción</h3><p>Salón Terraza Andares</p><address>Vicente Suárez esquina con Prolongación Benito Juárez</address></div><aside>6:30 p. m.<a class="action" href="https://maps.app.goo.gl/2doRdhqArMabPkR36?g_st=aw" target="_blank" rel="noopener">Ver mapa</a></aside></div>
+</section>
+<img src="9.webp" class="fade" style="aspect-ratio:.9;object-fit:cover;object-position:50% 30%" alt="Hector le acaricia la mejilla a Keramin">
+<section class="copy story" style="margin-top:-19%"><h3 style="color:var(--rust)">Nuestra historia</h3><h2>Todo comenzó con un simple <i>“Hola”</i></h2>
+<p>y una amistad que se volvió indispensable. Sin darnos cuenta, el cariño poco a poco se convirtió en amor, un amor tan fuerte que ya no pudimos ocultarlo más.</p>
+<p>Desde entonces caminamos de la mano, soñando juntos y creciendo uno al lado del otro, con muchos sueños y metas por cumplir.</p>
+<p>Hoy decidimos unir nuestras vidas en matrimonio, sabiendo que con la guía y bendición de Jehová, <em>lo mejor apenas comienza.</em></p></section>
+<div class="duo"><img src="2.webp" alt="Los novios riendo"><img src="1.webp" alt="Los novios abrazados"></div>
+<section class="copy"><h2><span class="kh">KH</span><i>Itinerario</i></h2>
+<div class="row">3:00 p. m.<span data-icon="0"></span>Ceremonia religiosa</div>
+<div class="row">6:30 p. m.<span data-icon="1"></span>Recepción de invitados</div>
+<div class="row">7:30 p. m.<span data-icon="2"></span>Cena</div>
+<div class="row">8:30 p. m.<span data-icon="3"></span>Baile</div></section>
+<img class="fade portrait" src="0.webp" alt="El anillo de compromiso">
+<section class="copy"><div class="details"><span class="black"></span><div><h3>Vestimenta · Total Black</h3><p>Les pedimos asistir de negro.</p></div></div><div class="details"><svg viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20"/><path d="M2 6L16 18 30 6"/></svg><div><h3>Lluvia de sobres</h3><p>Si desean hacernos un regalo, tendremos lluvia de sobres en la recepción.</p></div></div></section>
+<img src="5.webp" class="fade portrait" alt="Keramin y Hector se miran">
+<section class="copy center"><div class="ticket"><div class="script" id="family"></div>Hemos reservado para ustedes<h2 id="quota"></h2></div>
+<label>Asistentes <select id="count"></select></label>
+<p class="fine">Fecha límite de confirmación · 20 de diciembre</p><a class="action" id="wa" target="_blank" rel="noopener">Confirmar por WhatsApp</a></section>
+<section class="copy"><h2><i>Galería de fotos</i></h2><div class="grid" id="gallery"></div><div class="center"><a id="album" hidden>Compartir fotografías</a></div></section>
+<img class="fade" src="8.webp" alt="El beso de los novios"><footer class="copy center over"><h2 class="script" style="font-size:12cqw">Keramin &amp; Hector</h2><small>22 de enero de 2027</small></footer>
+</main>
+<dialog id="viewer" aria-label="Galería"><button id="close" aria-label="Cerrar">×</button><img id="full" alt="Fotografía ampliada"><footer><button id="prev" aria-label="Anterior">←</button><span id="page"></span><button id="next" aria-label="Siguiente">→</button></footer></dialog>
+<script>
+const get=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const nameLabel=params.get('familia')?.trim()||'Familia Ramírez';
+const requested=Number(params.get('pases'));
+const passes=Number.isInteger(requested)&&requested>0&&requested<=100?requested:4;
+get('family').textContent=nameLabel;
+get('guest').textContent=nameLabel.replace(/^Familia /,'Familia\n');
+function fit(){
+ const name=get('guest');
+ let size=17;
+ name.style.fontSize=size+'cqw';
+ while(name.scrollHeight>name.clientHeight&&size>4) name.style.fontSize=(size-=.5)+'cqw';
+}
+document.fonts.ready.then(fit);
+window.onresize=fit;
+get('letter').onclick=()=>{
+ get('cover').classList.add('away');
+ get('cover').inert=true;
+ document.body.classList.remove('locked');
+ document.querySelector('main').inert=false;
+ window.scrollTo(0,0);
+};
+const icons=['<circle cx="11" cy="15" r="9"/><circle cx="21" cy="17" r="9"/>','<path d="M8 2L15 4 11 15Q6 20 5 13ZM7 16L4 27M1 26L8 28M24 2L17 4 21 15Q26 20 27 13ZM25 16L28 27M24 28L31 26M7 8L13 10M19 10L25 8"/>','<path d="M5 3V12Q10 17 15 12V3M10 3V29M25 29V3Q19 6 20 18H25"/>','<path d="M10 24V7L26 3V20M10 11L26 7"/><ellipse cx="6" cy="25" rx="4" ry="3"/><ellipse cx="22" cy="21" rx="4" ry="3"/>'];
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true">'+icons[el.dataset.icon]+'</svg>');
+function tick(){
+ const left=Math.max(0,Math.floor((Date.parse('2027-01-22T15:00:00-07:00')-Date.now())/1000));
+ get('clock').innerHTML=left?[Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60].map((n,i)=>'<div>'+String(n).padStart(2,'0')+'<small>'+['Días','Horas','Min','Seg'][i]+'</small></div>').join(''):'';
+}
+tick();setInterval(tick,1000);
+get('quota').textContent=passes+(passes===1?' pase':' pases');
+const count=get('count');
+for(let n=passes;n>=0;n--)count.add(new Option(n||'No asistiremos',n));
+function update(){
+ const message=nameLabel+' · Boda de Keramin y Hector · 22 de enero de 2027. '+(count.value==='0'?'No asistiremos.':'Asistencia confirmada para '+count.value+' de '+passes+'.');
+ get('wa').href='https://wa.me/526131141743?text='+encodeURIComponent(message);
+}
+count.onchange=update;update();
+const albumURL='';
+if(albumURL){get('album').hidden=false;get('album').href=albumURL;get('album').className='action'}
+const photos=[6,3,2,5,0,1,8,7,4,9];
+const viewer=get('viewer');
+let current=0;
+function show(i){
+ current=(i+photos.length)%photos.length;
+ get('full').src=photos[current]+'.webp';
+ get('page').textContent=(current+1)+' / '+photos.length;
+ if(!viewer.open)viewer.showModal();
+}
+photos.forEach((photo,i)=>{
+ const button=document.createElement('button');
+ button.innerHTML='<img src="'+photo+'.webp" alt="Ampliar foto '+(i+1)+'">';
+ button.onclick=()=>show(i);
+ get('gallery').append(button);
+});
+get('next').onclick=()=>show(current+1);
+get('prev').onclick=()=>show(current-1);
+get('close').onclick=()=>viewer.close();
+viewer.onkeydown=e=>{
+ if(e.key==='ArrowRight')show(current+1);
+ if(e.key==='ArrowLeft')show(current-1);
+};
+let startX;
+viewer.ontouchstart=e=>startX=e.touches[0].clientX;
+viewer.ontouchend=e=>{
+ const delta=e.changedTouches[0].clientX-startX;
+ if(Math.abs(delta)>45)show(current-Math.sign(delta));
+};
+const observer=new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting&&innerWidth>=980){
+ const side=get('side');
+ side.src=[5,7,9,1,6,4,2,0,3,8][entry.target.dataset.index]+'.webp';
+ }
+},{rootMargin:'-40% 0px -40% 0px'});
+document.querySelectorAll('main section').forEach((s,i)=>{s.dataset.index=i;observer.observe(s)});
+</script></body></html>
