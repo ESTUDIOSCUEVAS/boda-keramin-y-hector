@@ -190,6 +190,35 @@ body{color:var(--ink)}
 #wa{display:flex;align-items:center;justify-content:center;gap:3cqw;border-radius:100px;background:var(--rust);font-size:clamp(18px,5.2cqw,29px);padding:3.2cqw 3cqw;margin:0 auto;line-height:1.1}#wa svg{stroke:#fff;width:25px;height:25px;flex:none}
 #wa:focus-visible,.attendees select:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
 @media(min-width:980px){main{padding:0 max(0px,26vw - 340px)}}
+
+/* Dress code and forthcoming collaborative wedding album. */
+.dress-code{padding:2% 4% 7%}
+.dress-banner{width:100%;height:auto;display:block;border-radius:22px}
+.dress-mobile{display:none}
+.album-section{padding:6% 8% 11%;text-align:center}
+.album-frame{border:1px solid #a1462b99;border-radius:26px;padding:7cqw 5cqw 6cqw}
+.album-frame .album-icon{width:14cqw;height:11cqw;max-width:86px;max-height:68px;stroke-width:1.1;margin-bottom:3cqw}
+.album-frame h2{font-size:clamp(33px,9.4cqw,58px);line-height:.98;letter-spacing:-.035em}
+.album-frame p{font-size:clamp(20px,5.5cqw,30px);line-height:1.24;text-wrap:balance;margin:4cqw auto;max-width:27ch}
+.album-status{display:block;color:var(--rust);font:600 clamp(12px,3.5cqw,18px)/1.4 Cormorant;letter-spacing:.17em;text-transform:uppercase;margin:4cqw 0 3cqw}
+.album-control{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid #a1462b90;border-radius:100px;padding:2.4cqw 5cqw;font-size:clamp(18px,5.2cqw,28px);line-height:1.2;text-decoration:none;max-width:100%}
+.album-control svg{width:22px;height:22px;flex:none}
+.album-control:disabled{color:#80665b;border-color:#bca396;background:#a1462b08;cursor:not-allowed}
+.album-control:disabled svg{stroke:currentColor}
+.album-control[hidden],.album-status[hidden]{display:none}
+#album:not([hidden]){color:white;background:var(--rust)}#album:not([hidden]) svg{stroke:white}
+@media(max-width:550px){
+ .dress-banner{display:none}
+ .dress-code{padding:4% 7% 9%}
+ .dress-mobile{display:block;position:relative;isolation:isolate;overflow:hidden;border:1px solid #a1462b99;border-radius:24px;text-align:center;background:#faeee2}
+ .dress-mobile img{width:100%;aspect-ratio:.96;object-fit:cover;object-position:center 17%;mask-image:linear-gradient(black 72%,transparent 100%)}
+ .dress-text{position:relative;margin-top:-7cqw;padding:0 5% 7cqw}
+ .dress-text small{font-size:13px;letter-spacing:.18em;margin-bottom:1.5cqw}
+ .dress-text h2{font:italic 550 12cqw/.95 Cormorant;color:var(--rust);letter-spacing:-.035em}
+ .dress-text p{font-size:5.8cqw;line-height:1.15;margin:3cqw 0 0}
+ .dress-text .ring-divider{margin:3cqw auto 0}
+}
+
 </style></head>
 <body class="locked">
 <div id="cover"><button id="letter"><span class="script">Keramin &amp; Héctor</span><small>22 de enero de 2027</small><span class="paper"><img src="sobre.webp" alt="Sello KH"><span id="guest"></span></span><i>Toca el sello para abrir</i></button></div>
@@ -220,11 +249,21 @@ body{color:var(--ink)}
 <li><div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="8" r="3"/><circle cx="25" cy="7" r="3"/><path d="M12 12l-1 9-7 13q8 4 17 0l-6-13 1-9 7 4 7-4M24 11l-3 12 4 12M29 12l1 11 6 12M21 23h9M12 14l-7 7"/></svg><time>8:30 p. m.</time><p>Baile</p></div></li>
 </ol></div></section>
 <img class="fade portrait" src="0.webp" alt="El anillo de compromiso">
-<section class="copy"><div class="details"><span class="black"></span><div><h3>Vestimenta · Total Black</h3><p>Les pedimos asistir de negro.</p></div></div></section>
+<section class="dress-code" aria-label="Código de vestimenta">
+<img class="dress-banner" src="vestimenta.webp" alt="Vestimenta Total Black. Les pedimos asistir de negro. Ejemplo de un traje y un vestido negros." loading="lazy">
+<div class="dress-mobile"><img src="vestimenta-movil.webp" alt="Ejemplo de vestimenta: traje negro y vestido negro" loading="lazy"><div class="dress-text"><small>Código de vestimenta</small><h2>Total Black</h2><p>Les pedimos asistir de negro.</p><div class="ring-divider" aria-hidden="true"><span data-icon="0"></span></div></div></div>
+</section>
 <section class="copy center gifts"><div class="gift-frame"><div class="monogram" aria-label="KH"><span>K</span><i>H</i></div><h2>Lluvia de <i>sobres</i></h2><svg class="gift-icon" viewBox="0 0 48 36" aria-hidden="true"><rect x="3" y="4" width="42" height="28" rx="3"/><path d="M4 6l20 15L44 6"/><path class="heart-fill" d="M24 24l-6-6c-5-5 2-10 6-4 4-6 11-1 6 4z"/></svg><p>Si desean hacernos un regalo, tendremos lluvia de sobres en la recepción.</p><div class="line"></div></div></section>
 <img src="5.webp" class="fade portrait" alt="Keramin y Héctor se miran">
 <section class="copy center rsvp"><div class="ring-divider" aria-hidden="true"><svg viewBox="0 0 40 32"><rect x="3" y="8" width="34" height="22" rx="3"/><path d="M3 9l17 13L37 9M20 16l-5-5c-4-5 2-8 5-3 3-5 9-2 5 3z"/></svg></div><h2>Confirmación<br><i>de asistencia</i></h2><div id="family" class="guest-name"></div><p>Hemos reservado para ustedes</p><div class="quota-rule"><h3 id="quota"></h3></div><label class="attendees"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="9" r="4"/><path d="M3 28v-3a8 8 0 0 1 16 0v3zM21 7a4 4 0 0 1 0 8M22 19a7 7 0 0 1 7 8"/></svg><span>Asistentes</span><select id="count" aria-label="Número de asistentes"></select></label><div class="deadline"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="22" rx="3"/><path d="M4 14h24M10 3v8M22 3v8"/></svg><div>Fecha límite de confirmación<small>20 de diciembre</small></div></div><a class="action" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 23a12 12 0 1 1 5 4l-7 2z"/><path d="M11 9q-4 2 0 8t10 5l2-3-5-3-2 2q-3-1-4-5l2-2-2-3z"/></svg>Confirmar por WhatsApp</a></section>
-<section class="copy"><h2><i>Galería de fotos</i></h2><div class="grid" id="gallery"></div><div class="center"><a id="album" hidden>Compartir fotografías</a></div></section>
+<section class="copy"><h2><i>Galería de fotos</i></h2><div class="grid" id="gallery"></div></section>
+<section class="copy center album-section" aria-labelledby="album-title"><div class="album-frame">
+<svg class="album-icon" viewBox="0 0 64 48" aria-hidden="true"><path d="M6 12h13l4-7h18l4 7h13a4 4 0 0 1 4 4v25a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z"/><circle cx="32" cy="28" r="11"/><path d="M49 19h5"/></svg>
+<h2 id="album-title">Nuestra boda<br><i>en tus fotos</i></h2><p>Queremos recordar este día a través de tus ojos. Aquí podrás compartir las fotografías que captures durante nuestra boda.</p>
+<small class="album-status" id="album-status">Próximamente se habilitará</small>
+<button class="album-control" id="album-pending" type="button" disabled aria-describedby="album-status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Subir fotografías</button>
+<a class="album-control" id="album" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Subir fotografías</a>
+</div></section>
 <img class="fade" src="8.webp" alt="El beso de los novios"><footer class="copy center over"><h2 class="script" style="font-size:12cqw">Keramin &amp; Héctor</h2><small>22 de enero de 2027</small></footer>
 </main>
 <dialog id="viewer" aria-label="Galería"><button id="close" aria-label="Cerrar">×</button><img id="full" alt="Fotografía ampliada"><footer><button id="prev" aria-label="Anterior">←</button><span id="page"></span><button id="next" aria-label="Siguiente">→</button></footer></dialog>
@@ -266,8 +305,9 @@ function update(){
  get('wa').href='https://wa.me/526131141743?text='+encodeURIComponent(message);
 }
 count.onchange=update;update();
+// Cuando el álbum de la boda esté disponible, colocar aquí su URL HTTPS de carga.
 const albumURL='';
-if(albumURL){get('album').hidden=false;get('album').href=albumURL;get('album').className='action'}
+if(albumURL){get('album').href=albumURL;get('album').hidden=false;get('album-pending').hidden=true;get('album-status').hidden=true;}
 const photos=[6,3,2,5,0,1,8,7,4,9];
 const viewer=get('viewer');
 let current=0;
