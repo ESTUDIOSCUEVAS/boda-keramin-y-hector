@@ -8,8 +8,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:url" content="https://boda-keramin-y-hector.pages.dev/">
-<meta property="og:image" content="https://boda-keramin-y-hector.pages.dev/portada.jpg">
-<meta property="og:image:secure_url" content="https://boda-keramin-y-hector.pages.dev/portada.jpg">
+<meta property="og:image" content="https://boda-keramin-y-hector.pages.dev/portada-v2.jpg">
+<meta property="og:image:secure_url" content="https://boda-keramin-y-hector.pages.dev/portada-v2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="628">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Keramin y Héctor · Nuestra boda">
 <meta name="twitter:description" content="22 de enero de 2027 · Ciudad Constitución, B.C.S.">
-<meta name="twitter:image" content="https://boda-keramin-y-hector.pages.dev/portada.jpg">
+<meta name="twitter:image" content="https://boda-keramin-y-hector.pages.dev/portada-v2.jpg">
 <style>
 @font-face{font-family:KH;src:url(script.ttf)}
 *{box-sizing:border-box}
@@ -250,12 +250,21 @@ body{color:var(--ink)}
  .details-frame>.brand-mark{margin-bottom:5cqw;}
 }
 
+
+.hero img{top:-7cqw;left:-15%;width:130%;}
+#music-toggle{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:4;width:46px;height:46px;border-radius:50%;background:#fcf7efef;border:1px solid #a1462b99;box-shadow:0 3px 12px #44221922;display:grid;place-items:center;color:var(--rust);}
+#music-toggle[hidden]{display:none}#music-toggle svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.6}#music-toggle:focus-visible{outline:2px solid var(--rust);outline-offset:3px}#music-toggle .pause-icon,#music-toggle[aria-pressed="true"] .play-icon{display:none}#music-toggle[aria-pressed="true"] .pause-icon{display:block}
+
 </style></head>
 <body class="locked">
+<audio id="wedding-music" src="risk-it-all.mp3" preload="none" loop></audio>
+<button id="music-toggle" type="button" hidden aria-label="Reproducir música" aria-pressed="false" title="Reproducir música">
+<svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg>
+<svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14" stroke-width="3"/></svg></button>
 <div id="cover"><button id="letter"><span class="script">Keramin &amp; Héctor</span><small>22 de enero de 2027</small><span class="paper"><img src="sobre.webp" alt="Sello KH"><span id="guest"></span></span><i>Toca el sello para abrir</i></button></div>
 <img id="side" src="5.webp" alt="">
 <main inert>
-<div class="hero"><header><h1>Keramin &amp; Héctor</h1><time>22 de enero de 2027</time></header><img src="7.webp" alt="Keramin y Héctor a punto de besarse"></div>
+<div class="hero"><header><h1>Keramin &amp; Héctor</h1><time>22 de enero de 2027</time></header><img src="novios-portada.webp" alt="Keramin y Héctor abrazados"></div>
 <section class="copy center names"><div class="name-rule" aria-hidden="true"></div><p>Emma Keramin Leal Casoles</p><div class="amp-divider" aria-hidden="true"><span>&amp;</span></div><p>Héctor Oswaldo García Olvera</p></section>
 <img src="3.webp" class="fade" alt="Sus manos entrelazadas y el anillo">
 <section class="copy center"><blockquote>«Mejor son dos que uno solo… Y una cuerda triple no se rompe fácilmente».</blockquote><cite>Eclesiastés 4:9, 12</cite><div class="line"></div>Con la bendición de Jehová, nos alegra invitarte a celebrar nuestro matrimonio.</section>
@@ -316,7 +325,23 @@ function fit(){
 }
 document.fonts.ready.then(fit);
 window.onresize=fit;
+const music=get('wedding-music');
+const musicToggle=get('music-toggle');
+function syncMusic(){
+ const playing=!music.paused&&!music.ended;
+ const label=playing?'Pausar música':'Reproducir música';
+ musicToggle.setAttribute('aria-pressed',String(playing));
+ musicToggle.setAttribute('aria-label',label);
+ musicToggle.title=label;
+}
+function playMusic(){music.play().catch(syncMusic);}
+music.addEventListener('playing',syncMusic);
+music.addEventListener('pause',syncMusic);
+music.addEventListener('error',syncMusic);
+musicToggle.onclick=()=>{if(music.paused)playMusic();else music.pause();};
 get('letter').onclick=()=>{
+ musicToggle.hidden=false;
+ playMusic();
  get('cover').classList.add('away');
  get('cover').inert=true;
  document.body.classList.remove('locked');
