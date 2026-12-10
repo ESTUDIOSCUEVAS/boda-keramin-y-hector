@@ -255,13 +255,21 @@ body{color:var(--ink)}
 #music-toggle{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:4;width:46px;height:46px;border-radius:50%;background:#fcf7efef;border:1px solid #a1462b99;box-shadow:0 3px 12px #44221922;display:grid;place-items:center;color:var(--rust);}
 #music-toggle[hidden]{display:none}#music-toggle svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.6}#music-toggle:focus-visible{outline:2px solid var(--rust);outline-offset:3px}#music-toggle .pause-icon,#music-toggle[aria-pressed="true"] .play-icon{display:none}#music-toggle[aria-pressed="true"] .pause-icon{display:block}
 
-</style></head>
+/* EDMX guest connection: only the RSVP and gate status are new. */
+#cover>div{text-align:center}
+#gate-status{max-width:min(88vw,430px);margin:12px auto;text-align:center;font:16px/1.35 Georgia,serif;color:var(--ink)}
+#gate-retry{display:block;margin:8px auto;text-decoration:underline;color:var(--rust);font:inherit}
+#wa[aria-disabled="true"]{opacity:.55;pointer-events:none}
+#rsvp-note{margin:12px auto;font:clamp(15px,4.5cqw,23px)/1.35 Cormorant,Georgia;color:var(--ink)}
+#wa-follow{display:block;margin:10px auto;color:var(--rust);text-decoration:underline;font-size:clamp(16px,4.5cqw,24px)}
+[hidden]{display:none!important}
+</style><meta name="referrer" content="no-referrer"></head>
 <body class="locked">
 <audio id="wedding-music" src="risk-it-all.mp3" preload="none" loop></audio>
 <button id="music-toggle" type="button" hidden aria-label="Reproducir música" aria-pressed="false" title="Reproducir música">
 <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg>
 <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14" stroke-width="3"/></svg></button>
-<div id="cover"><button id="letter"><span class="script">Keramin &amp; Héctor</span><small>22 de enero de 2027</small><span class="paper"><img src="sobre.webp" alt="Sello KH"><span id="guest"></span></span><i>Toca el sello para abrir</i></button></div>
+<div id="cover"><div><button id="letter" disabled><span class="script">Keramin &amp; Héctor</span><small>22 de enero de 2027</small><span class="paper"><img src="sobre.webp" alt="Sello KH"><span id="guest"></span></span><i>Toca el sello para abrir</i></button><div id="gate-status" role="status" aria-live="polite"></div><button id="gate-retry" type="button" hidden>Volver a intentar</button></div></div>
 <img id="side" src="5.webp" alt="">
 <main inert>
 <div class="hero"><header><h1>Keramin &amp; Héctor</h1><time>22 de enero de 2027</time></header><img src="novios-portada.webp" alt="Keramin y Héctor abrazados"></div>
@@ -297,7 +305,7 @@ body{color:var(--ink)}
 <article class="detail-gift"><div class="detail-symbol" aria-hidden="true"><svg class="gift-icon" viewBox="0 0 48 36" aria-hidden="true"><rect x="3" y="4" width="42" height="28" rx="3"/><path d="M4 6l20 15L44 6"/><path class="heart-fill" d="M24 24l-6-6c-5-5 2-10 6-4 4-6 11-1 6 4z"/></svg></div><h2>Lluvia de <i>sobres</i></h2><p>Si desean hacernos un regalo, tendremos lluvia de sobres en la recepción.</p><div class="ring-divider" aria-hidden="true"><span data-icon="0"></span></div></article>
 </div></div></section>
 <img src="5.webp" class="fade portrait" alt="Keramin y Héctor se miran">
-<section class="copy center rsvp"><div class="ring-divider" aria-hidden="true"><svg viewBox="0 0 40 32"><rect x="3" y="8" width="34" height="22" rx="3"/><path d="M3 9l17 13L37 9M20 16l-5-5c-4-5 2-8 5-3 3-5 9-2 5 3z"/></svg></div><h2>Confirmación<br><i>de asistencia</i></h2><div id="family" class="guest-name"></div><p>Hemos reservado para ustedes</p><div class="quota-rule"><h3 id="quota"></h3></div><label class="attendees"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="9" r="4"/><path d="M3 28v-3a8 8 0 0 1 16 0v3zM21 7a4 4 0 0 1 0 8M22 19a7 7 0 0 1 7 8"/></svg><span>Asistentes</span><select id="count" aria-label="Número de asistentes"></select></label><div class="deadline"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="22" rx="3"/><path d="M4 14h24M10 3v8M22 3v8"/></svg><div>Fecha límite de confirmación<small>20 de diciembre</small></div></div><a class="action" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 23a12 12 0 1 1 5 4l-7 2z"/><path d="M11 9q-4 2 0 8t10 5l2-3-5-3-2 2q-3-1-4-5l2-2-2-3z"/></svg>Confirmar por WhatsApp</a></section>
+<section class="copy center rsvp"><div class="ring-divider" aria-hidden="true"><svg viewBox="0 0 40 32"><rect x="3" y="8" width="34" height="22" rx="3"/><path d="M3 9l17 13L37 9M20 16l-5-5c-4-5 2-8 5-3 3-5 9-2 5 3z"/></svg></div><h2>Confirmación<br><i>de asistencia</i></h2><div id="family" class="guest-name"></div><p>Hemos reservado para ustedes</p><div class="quota-rule"><h3 id="quota"></h3></div><label class="attendees"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="9" r="4"/><path d="M3 28v-3a8 8 0 0 1 16 0v3zM21 7a4 4 0 0 1 0 8M22 19a7 7 0 0 1 7 8"/></svg><span>Asistentes</span><select id="count" aria-label="Número de asistentes"></select></label><div class="deadline"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="22" rx="3"/><path d="M4 14h24M10 3v8M22 3v8"/></svg><div>Fecha límite de confirmación<small>20 de diciembre</small></div></div><a class="action" id="wa" role="button" tabindex="0" aria-disabled="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 23a12 12 0 1 1 5 4l-7 2z"/><path d="M11 9q-4 2 0 8t10 5l2-3-5-3-2 2q-3-1-4-5l2-2-2-3z"/></svg><span id="wa-label">Confirmar por WhatsApp</span></a><p id="rsvp-note" role="status" aria-live="polite"></p><a id="wa-follow" target="_blank" rel="noopener noreferrer" hidden>Abrir WhatsApp nuevamente</a></section>
 <section class="copy"><h2><i>Galería de fotos</i></h2><div class="grid" id="gallery"></div></section>
 <section class="copy center album-section" aria-labelledby="album-title"><div class="album-frame">
 <svg class="album-icon" viewBox="0 0 64 48" aria-hidden="true"><path d="M6 12h13l4-7h18l4 7h13a4 4 0 0 1 4 4v25a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z"/><circle cx="32" cy="28" r="11"/><path d="M49 19h5"/></svg>
@@ -312,11 +320,19 @@ body{color:var(--ink)}
 <script>
 const get=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
-const nameLabel=params.get('familia')?.trim()||'Familia Ramírez';
-const requested=Number(params.get('pases'));
-const passes=Number.isInteger(requested)&&requested>0&&requested<=100?requested:4;
-get('family').textContent=nameLabel;
-get('guest').textContent=nameLabel.replace(/^Familia /,'Familia\n');
+const SUPABASE_URL='https://jjafpdwuxkndrccegdfy.supabase.co';
+const SUPABASE_KEY='sb_publishable_UUGeeBHZTSsQUAAywna9ZA_PGetCHV-';
+const EVENT_CODE='KERAMIN-HECTOR';
+const token=params.get('invitacion')||params.get('i')||'';
+let nameLabel='',passes=0,guest=null,saving=false;
+const gateStatus=get('gate-status'),retry=get('gate-retry');
+async function rpc(fn,args){
+ const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);
+ try{
+  const res=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(args),signal:controller.signal,cache:'no-store',referrerPolicy:'no-referrer'});
+  const data=await res.json();if(!res.ok)throw new Error('No fue posible completar la operación.');return data;
+ }finally{clearTimeout(timer);}
+}
 function fit(){
  const name=get('guest');
  let size=17;
@@ -340,6 +356,7 @@ music.addEventListener('pause',syncMusic);
 music.addEventListener('error',syncMusic);
 musicToggle.onclick=()=>{if(music.paused)playMusic();else music.pause();};
 get('letter').onclick=()=>{
+ if(get('letter').disabled)return;
  musicToggle.hidden=false;
  playMusic();
  get('cover').classList.add('away');
@@ -355,14 +372,47 @@ function tick(){
  get('clock').innerHTML=left?[Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60].map((n,i)=>'<div>'+String(n).padStart(2,'0')+'<small>'+['Días','Horas','Min','Seg'][i]+'</small></div>').join(''):'';
 }
 tick();setInterval(tick,1000);
-get('quota').textContent=passes+(passes===1?' pase':' pases');
-const count=get('count');
-for(let n=passes;n>=0;n--)count.add(new Option(n||'No asistiremos',n));
-function update(){
- const message=nameLabel+' · Boda de Keramin y Héctor · 22 de enero de 2027. '+(count.value==='0'?'No asistiremos.':'Asistencia confirmada para '+count.value+' de '+passes+'.');
- get('wa').href='https://wa.me/526131141743?text='+encodeURIComponent(message);
+const count=get('count'),wa=get('wa'),note=get('rsvp-note'),follow=get('wa-follow');
+const rsvp=document.querySelector('.rsvp');
+function setEnabled(enabled){wa.setAttribute('aria-disabled',String(!enabled));count.disabled=!enabled;}
+function messageLink(n){const message=nameLabel+' · Boda de Keramin y Héctor · 22 de enero de 2027. '+(n===0?'No asistiremos.':'Asistencia confirmada para '+n+' de '+passes+'.');return 'https://wa.me/526131141743?text='+encodeURIComponent(message);}
+function applyGuest(data){
+ const n=Number(data?.pases_asignados);
+ if(typeof data?.nombre_invitacion!=='string'||!data.nombre_invitacion.trim()||!Number.isInteger(n)||n<1||n>1000)throw new Error('Invitación inválida.');
+ guest=data;nameLabel=data.nombre_invitacion;passes=n;
+ get('family').textContent=nameLabel;get('guest').textContent=nameLabel.replace(/^Familia /,'Familia\n');fit();document.fonts.ready.then(fit);
+ get('quota').textContent=passes+(passes===1?' pase':' pases');count.replaceChildren();
+ for(let k=passes;k>=0;k--)count.add(new Option(k===0?'No asistiremos':String(k),String(k)));
+ const previous=data.confirmacion?.cantidad_confirmada;
+ if(previous!=null&&Number.isInteger(Number(previous))&&Number(previous)>=0&&Number(previous)<=passes){count.value=String(previous);note.textContent='Respuesta registrada: '+(Number(previous)===0?'No asistirán.':previous+' de '+passes+' pases. Puedes actualizarla.');}
+ else note.textContent='Tu respuesta se guardará en nuestra lista de invitados antes de abrir WhatsApp.';
+ setEnabled(true);rsvp.hidden=false;
 }
-count.onchange=update;update();
+async function loadGuest(){
+ get('letter').disabled=true;retry.hidden=true;gateStatus.hidden=false;rsvp.hidden=true;setEnabled(false);
+ if(!token){get('guest').textContent='Nuestra boda';fit();gateStatus.textContent='Vista general. Solicita tu enlace personalizado para confirmar asistencia.';get('letter').disabled=false;return;}
+ if(token.length>200||!/^[A-Za-z0-9_-]+$/.test(token)){gateStatus.textContent='Enlace no válido. Solicita tu invitación personalizada.';return;}
+ gateStatus.textContent='Preparando tu invitación…';
+ try{const data=await rpc('edmx_invitacion',{p_codigo:EVENT_CODE,p_enlace_id:token});if(!data){gateStatus.textContent='Esta invitación no está disponible. Solicita tu enlace a los novios.';return;}applyGuest(data);gateStatus.hidden=true;get('letter').disabled=false;}
+ catch(_){gateStatus.textContent='No pudimos cargar tu invitación. Revisa tu conexión.';retry.hidden=false;}
+}
+retry.onclick=loadGuest;
+count.onchange=()=>{follow.hidden=true;note.textContent='Guarda tu respuesta para actualizar la lista de invitados.';};
+async function save(e){
+ e.preventDefault();if(!guest||saving||wa.getAttribute('aria-disabled')==='true')return;
+ const n=Number(count.value);if(!Number.isInteger(n)||n<0||n>passes)return;
+ saving=true;setEnabled(false);follow.hidden=true;get('wa-label').textContent='Guardando…';note.textContent='Registrando tu respuesta…';
+ try{
+  const result=await rpc('edmx_confirmar',{p_codigo:EVENT_CODE,p_enlace_id:token,p_cantidad:n});
+  if(result?.ok!==true||Number(result.cantidad_confirmada)!==n)throw new Error('Respuesta no verificada.');
+  note.textContent=n===0?'Tu respuesta quedó registrada. Gracias por avisarnos.':'¡Gracias! Confirmamos '+n+' de '+passes+' pases.';
+  follow.href=messageLink(n);follow.hidden=false;
+  try{location.assign(follow.href);}catch(_){}
+ }catch(_){note.textContent='No pudimos verificar el registro. Intenta nuevamente; no se enviará WhatsApp hasta que se guarde.';}
+ finally{saving=false;setEnabled(true);get('wa-label').textContent='Confirmar por WhatsApp';}
+}
+wa.onclick=save;wa.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){save(e);}};
+loadGuest();
 // Cuando el álbum de la boda esté disponible, colocar aquí su URL HTTPS de carga.
 const albumURL='';
 if(albumURL){get('album').href=albumURL;get('album').hidden=false;get('album-pending').hidden=true;get('album-status').hidden=true;}
